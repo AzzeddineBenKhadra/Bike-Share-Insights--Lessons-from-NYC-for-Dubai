@@ -1,0 +1,17 @@
+relationship 3ad463c9-1d31-304a-8177-588f7ec61606
+	fromColumn: FactTrips.'Trip Date'
+	toColumn: DimDate.Date
+
+relationship 254f65b9-17d5-5d0e-ba58-ffe53350ebb9
+	fromColumn: FactTrips.start_station_id
+	toColumn: DimStation.'Station ID'
+
+relationship 88a1c7fc-642a-eb6e-141c-fd59ac2d4bad
+	fromColumn: FactTrips.'Start Hour'
+	toColumn: DimHour.Value
+
+relationship f6f69369-27c3-f4df-35a7-d304b92da4aa
+	isActive: false
+	fromColumn: FactTrips.end_station_id
+	toColumn: DimStation.'Station ID'
+

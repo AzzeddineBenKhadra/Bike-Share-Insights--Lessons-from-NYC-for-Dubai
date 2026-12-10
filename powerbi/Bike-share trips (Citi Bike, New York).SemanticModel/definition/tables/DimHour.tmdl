@@ -1,0 +1,44 @@
+table DimHour
+	lineageTag: 74eb510b-8b59-4af2-a433-93a52b436270
+
+	column Value
+		formatString: 0
+		lineageTag: 7934709d-edc2-42b4-8ba4-ca7384bf9791
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hour Label'
+		lineageTag: f1018a8e-5080-4231-90d4-d717acfa9dca
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Hour Label]
+		sortByColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Time Band'
+		lineageTag: f0ff0803-f6f8-4b4f-aaa5-259d34f789af
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Time Band]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimHour = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    GENERATESERIES( 0, 23, 1 ),
+				    "Hour Label", FORMAT( TIME( [Value], 0, 0 ), "h AM/PM" ),
+				    "Time Band", SWITCH( TRUE(),
+				        [Value] >= 7  && [Value] <= 9,  "AM Peak",
+				        [Value] >= 16 && [Value] <= 19, "PM Peak",
+				        "Off-peak" )
+				)
+
+	annotation PBI_Id = 97ea33e4fe274ae8b9e068fd050483ec
+

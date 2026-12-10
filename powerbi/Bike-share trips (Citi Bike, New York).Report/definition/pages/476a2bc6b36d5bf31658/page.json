@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "476a2bc6b36d5bf31658",
+  "displayName": "Where People Ride",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

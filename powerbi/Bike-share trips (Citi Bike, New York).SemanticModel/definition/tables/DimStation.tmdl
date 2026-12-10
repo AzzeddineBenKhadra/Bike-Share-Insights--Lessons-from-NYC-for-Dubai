@@ -1,0 +1,82 @@
+table DimStation
+	lineageTag: 8e6d4af4-e4af-45d2-90d8-eab456416dde
+
+	column 'Station ID'
+		lineageTag: 441734a2-77da-4e69-9a26-238b140bb8cc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Station ID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Station Name'
+		lineageTag: bfeab654-2f1e-4651-ab41-3f2413125492
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Station Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		lineageTag: 64a20e27-3d44-41da-be6d-20c1e1b57637
+		dataCategory: Latitude
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Latitude]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitude
+		lineageTag: 8badc666-7f73-4b63-80e5-ab3d2d86d332
+		dataCategory: Longitude
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Longitude]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DimStation = calculated
+		mode: import
+		source = ```
+				
+				VAR StationIDs = 
+				    FILTER(
+				        SELECTCOLUMNS(
+				            DISTINCT( UNION( DISTINCT( FactTrips[start_station_id] ), DISTINCT( FactTrips[end_station_id] ) ) ),
+				            "Station ID", [start_station_id]
+				        ),
+				        [Station ID] <> ""
+				    ) 
+				RETURN 
+				    ADDCOLUMNS(
+				        StationIDs,
+				        "Station Name",
+				            VAR NameKey = [Station ID] 
+				            RETURN 
+				                COALESCE(
+				                    CALCULATE( MAX( FactTrips[start_station_name] ), FactTrips[start_station_id] = NameKey ),
+				                    CALCULATE( MAX( FactTrips[end_station_name] ), FactTrips[end_station_id] = NameKey )
+				                ),
+				        "Latitude",
+				            VAR LatKey = [Station ID] 
+				            RETURN 
+				                COALESCE(
+				                    CALCULATE( AVERAGE( FactTrips[start_lat] ), FactTrips[start_station_id] = LatKey ),
+				                    CALCULATE( AVERAGE( FactTrips[end_lat] ), FactTrips[end_station_id] = LatKey )
+				                ),
+				        "Longitude",
+				            VAR LngKey = [Station ID] 
+				            RETURN 
+				                COALESCE(
+				                    CALCULATE( AVERAGE( FactTrips[start_lng] ), FactTrips[start_station_id] = LngKey ),
+				                    CALCULATE( AVERAGE( FactTrips[end_lng] ), FactTrips[end_station_id] = LngKey )
+				                )
+				    )
+				```
+
+	annotation PBI_Id = e806e7e61a534931a9b09d3049da5083
+

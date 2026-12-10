@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-AE
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'Transform File from Bike-share trips (Citi Bike, New York)'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from Bike-share trips (Citi Bike, New York)\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["FactTrips","Sample File","Transform File","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table FactTrips
+ref table DimDate
+ref table DimHour
+ref table DimStation
+ref table _Measures
+
+ref cultureInfo en-US
+

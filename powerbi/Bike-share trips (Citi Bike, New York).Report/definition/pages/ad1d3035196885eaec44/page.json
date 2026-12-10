@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ad1d3035196885eaec44",
+  "displayName": "When do people ride?",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "pageBinding": {
+    "name": "89639c81b0f34da5f5be",
+    "type": "Default",
+    "parameters": []
+  }
+}

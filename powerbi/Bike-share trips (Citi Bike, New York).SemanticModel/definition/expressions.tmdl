@@ -1,0 +1,27 @@
+expression 'Sample File' =
+		let
+		    Source = Folder.Files("C:\Users\Azzeddine\Desktop\Portfolio\Bike-share trips (Citi Bike, New York)"),
+		    Navigation1 = Source{0}[Content]
+		in
+		    Navigation1
+	lineageTag: 37c1e271-700b-4670-85fd-cbe1e7088c8a
+	queryGroup: 'Transform File from Bike-share trips (Citi Bike, New York)\Helper Queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform File' =
+		let
+		    Source = (Parameter1) => let
+		        Source = Csv.Document(Parameter1,[Delimiter=",", Columns=13, QuoteStyle=QuoteStyle.None]),
+		        #"Change Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type text}, {"Column9", type text}, {"Column10", type text}, {"Column11", type text}, {"Column12", type text}, {"Column13", type text}})
+		    in
+		        #"Change Type"
+		in
+		    Source
+	lineageTag: fdc2f1b8-f8f3-4647-9661-00391d85f5f7
+	queryGroup: 'Transform File from Bike-share trips (Citi Bike, New York)\Helper Queries'
+
+	annotation PBI_ResultType = Function
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,63 @@
+table DimDate
+	lineageTag: ca7a361b-9de8-487f-a680-3963b5b5632b
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 406f74da-ae2a-4bda-a90b-a3ea91993e68
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		formatString: 0
+		lineageTag: 0170524f-4a41-4881-8121-510e1de6a5d6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		lineageTag: df942eb0-9c2b-4ea2-8b11-7c6a38ab8f13
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday]
+		sortByColumn: 'Weekday No'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday No'
+		formatString: 0
+		lineageTag: 7856369f-c517-4d3a-baa5-e791a87e424e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday No]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Type'
+		lineageTag: 70f8e652-846a-46a6-b181-b4c984a7edf9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day Type]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    CALENDAR( DATE(2026,10,1), DATE(2026,10,31) ),
+				    "Day", DAY( [Date] ),
+				    "Weekday", FORMAT( [Date], "ddd" ),
+				    "Weekday No", WEEKDAY( [Date], 2 ),
+				    "Day Type", IF( WEEKDAY( [Date], 2 ) >= 6, "Weekend", "Weekday" )
+				)
+
+	annotation PBI_Id = 71549461c19a4827a552837ec15c72c8
+

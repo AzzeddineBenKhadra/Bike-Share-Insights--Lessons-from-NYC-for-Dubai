@@ -1,0 +1,177 @@
+table FactTrips
+	lineageTag: 973964dd-aabd-47e8-9139-198e83df1ebb
+
+	column ride_id
+		dataType: string
+		lineageTag: ceae6cfe-ffcf-44b0-ab2e-cf8d23f14f08
+		summarizeBy: none
+		sourceColumn: ride_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column rideable_type
+		dataType: string
+		lineageTag: af76cbb8-bf4c-4f39-9307-b56742de9347
+		summarizeBy: none
+		sourceColumn: rideable_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column started_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: da5fbaed-5d72-4db7-ae7d-ccfd3819c008
+		summarizeBy: none
+		sourceColumn: started_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column ended_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 28b7be6d-e9b8-498f-ad97-2bffe030e8ca
+		summarizeBy: none
+		sourceColumn: ended_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_station_name
+		dataType: string
+		lineageTag: ec6a3d6a-6ed8-4cfb-b784-d6b0224ae343
+		summarizeBy: none
+		sourceColumn: start_station_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_station_id
+		dataType: string
+		lineageTag: db0c8f4d-0662-4166-8074-38cb34dc0a45
+		summarizeBy: none
+		sourceColumn: start_station_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_station_name
+		dataType: string
+		lineageTag: 3ae34d5c-e93e-458f-bff9-658f5c0c0748
+		summarizeBy: none
+		sourceColumn: end_station_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_station_id
+		dataType: string
+		lineageTag: 9d998261-81e2-4ea1-afe5-17f3b8b3761b
+		summarizeBy: none
+		sourceColumn: end_station_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_lat
+		dataType: double
+		lineageTag: 158a8c66-cd84-4a64-9ff6-dba955e69f04
+		summarizeBy: none
+		sourceColumn: start_lat
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column start_lng
+		dataType: double
+		lineageTag: ee691d85-be2d-4da7-aff3-5f23d767b590
+		summarizeBy: none
+		sourceColumn: start_lng
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column end_lat
+		dataType: double
+		lineageTag: f31b61e6-6196-4a9d-90d2-41012bc25969
+		summarizeBy: none
+		sourceColumn: end_lat
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column end_lng
+		dataType: double
+		lineageTag: c2903aad-1473-4250-a5da-cd6bb7d5bc8c
+		summarizeBy: none
+		sourceColumn: end_lng
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column member_casual
+		dataType: string
+		lineageTag: ccaceac2-302f-406a-b9f3-242ca1765834
+		summarizeBy: none
+		sourceColumn: member_casual
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Duration (min)'
+		dataType: double
+		lineageTag: 64b7e980-e452-48d2-b864-4a71153c4607
+		summarizeBy: sum
+		sourceColumn: Duration (min)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Trip Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b3524dd4-e81e-4089-8425-f47e970230bc
+		summarizeBy: none
+		sourceColumn: Trip Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Start Hour'
+		dataType: int64
+		formatString: 0
+		lineageTag: 254bdcdd-b4ec-4331-91f2-45e573b2c467
+		summarizeBy: none
+		sourceColumn: Start Hour
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactTrips = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\Users\Azzeddine\Desktop\Portfolio\Bike-share trips (Citi Bike, New York)"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File", each #"Transform File"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File", Table.ColumnNames(#"Transform File"(#"Sample File"))),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Table Column1",{{"Source.Name", type text}, {"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}, {"Column7", type text}, {"Column8", type text}, {"Column9", type text}, {"Column10", type text}, {"Column11", type text}, {"Column12", type text}, {"Column13", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Source.Name"}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Columns", [PromoteAllScalars=true]),
+				    #"Filtered Rows" = Table.SelectRows(#"Promoted Headers", each [ride_id] <> "ride_id"),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Filtered Rows",{{"started_at", type datetime}, {"ended_at", type datetime}, {"start_lat", type number}, {"start_lng", type number}, {"end_lat", type number}, {"end_lng", type number}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type1", "Duration (min)", each Duration.TotalMinutes([ended_at] - [started_at])),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom",{{"Duration (min)", type number}}),
+				    #"Inserted Date" = Table.AddColumn(#"Changed Type2", "Date", each DateTime.Date([started_at]), type date),
+				    #"Renamed Columns" = Table.RenameColumns(#"Inserted Date",{{"Date", "Trip Date"}}),
+				    #"Inserted Hour" = Table.AddColumn(#"Renamed Columns", "Hour", each Time.Hour([started_at]), Int64.Type),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Inserted Hour",{{"Hour", "Start Hour"}}),
+				    #"Filtered Rows1" = Table.SelectRows(#"Renamed Columns2", each [#"Duration (min)"] >= 1 and [#"Duration (min)"] <= 1440),
+				    #"Filtered Rows2" = Table.SelectRows(#"Filtered Rows1", each [end_station_name] <> null and [end_station_name] <> "")
+				in
+				    #"Filtered Rows2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

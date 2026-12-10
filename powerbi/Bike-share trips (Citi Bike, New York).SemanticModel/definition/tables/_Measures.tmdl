@@ -1,0 +1,75 @@
+table _Measures
+	lineageTag: 630e62c8-1db1-4edc-b437-1199acf5dce9
+
+	measure 'Total Trips' = COUNTROWS( FactTrips )
+		formatString: 0
+		lineageTag: c7519bee-f319-4276-9491-8d9c120a5d59
+
+	measure 'Avg Daily Trips' = AVERAGEX( VALUES( DimDate[Date] ), [Total Trips] )
+		lineageTag: f6949a22-c211-4f31-a6eb-fda8cd5ce98a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Duration (min)' = AVERAGE( FactTrips[Duration (min)] )
+		lineageTag: 3942acb4-4fae-4624-b20f-ee7079c45db9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Median Duration (min)' = MEDIAN( FactTrips[Duration (min)] )
+		lineageTag: 2e593c3c-e98c-4b0b-9a7b-e37ba60e14f9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Member Share %' = DIVIDE( CALCULATE( [Total Trips], FactTrips[member_casual] = "member" ), [Total Trips] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 4ff87949-70ef-41e6-8adf-9d078e677ec3
+
+	measure 'E-bike Share %' = DIVIDE( CALCULATE( [Total Trips], FactTrips[rideable_type] = "electric_bike" ), [Total Trips] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 56be8c0b-967d-4bfa-83f7-6cd30925a733
+
+	measure 'Peak Share %' = DIVIDE( CALCULATE( [Total Trips], DimHour[Time Band] <> "Off-peak" ), [Total Trips] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: fd1c70ac-fa4a-46c8-977f-d1d08a94fba1
+
+	measure 'Trips Ended' = CALCULATE( [Total Trips], USERELATIONSHIP( FactTrips[end_station_id], DimStation[Station ID] ) )
+		formatString: 0
+		lineageTag: d510ec2c-8da1-4c27-b1f4-f44bfd21aa61
+
+	measure 'Net Flow' = [Trips Ended] - [Total Trips]
+		formatString: 0
+		lineageTag: cec6f073-63a0-4530-80e4-5cf18b43888a
+
+	measure 'Station Rank' = IF( HASONEVALUE( DimStation[Station Name] ), RANKX( ALL( DimStation ), [Total Trips] ) )
+		formatString: 0
+		lineageTag: 4dc645be-8bc3-44d7-85d5-4884a8f2d60e
+
+	measure 'Active Stations' = DISTINCTCOUNT( FactTrips[start_station_id] )
+		formatString: 0
+		lineageTag: 2114cf67-2443-4039-8de4-6904bdee9b58
+
+	measure 'Avg Trips per Station' = DIVIDE( [Total Trips], [Active Stations] )
+		lineageTag: 1bb7cf7c-3d83-46c2-a597-a6a7b1d9d69b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Top 10 Share %' =
+			
+			VAR Top10 = TOPN( 10, ALL( DimStation ), [Total Trips] )
+			RETURN DIVIDE( CALCULATE( [Total Trips], Top10 ), CALCULATE( [Total Trips], ALL( DimStation ) ) )
+		lineageTag: 0a3c740d-786c-4a1b-bdef-a2e86ab1443a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Bike-share trips (Citi Bike, New York)"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3663583b-5113-4bfd-b237-5da3bbd333a5"
+  }
+}
