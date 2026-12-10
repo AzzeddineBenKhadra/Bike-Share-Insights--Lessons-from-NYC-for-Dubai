@@ -2,7 +2,7 @@
 
 Citi Bike NYC demand analysis (October 2026). An interactive **Power BI** dashboard analysing **5.08 million** Citi Bike trips in New York City to understand **when** and **where** people ride, how members and casual riders differ, and where the system becomes unbalanced — with lessons for **Dubai's bike-share network (Careem Bike)**.
 
-![Overview](images/01_overview.png)
+![Overview](images/01_overview.jpg)
 
 ---
 
@@ -98,17 +98,17 @@ RETURN DIVIDE( CALCULATE( [Total Trips], Top10 ), CALCULATE( [Total Trips], ALL(
 ### 1. Overview
 KPIs, daily trend, rider type and bike type split.
 
-![Overview](images/01_overview.png)
+![Overview](images/01_overview.jpg)
 
 ### 2. When People Ride
 Weekday × hour heatmap, hourly pattern by rider type, weekday vs weekend rider mix, peak-hour share.
 
-![When People Ride](images/02_when_people_ride.png)
+![When People Ride](images/02_when_people_ride.jpg)
 
 ### 3. Where People Ride
 Station map (built from coordinates with a scatter plot), top 10 stations, Net Flow (where bikes pile up / run out), station detail table, time-band slicer.
 
-![Where People Ride](images/03_where_people_ride.png)
+![Where People Ride](images/03_where_people_ride.jpg)
 
 ### 4. Routes *(in progress)*
 ### 5. Lessons for Dubai *(in progress)*
@@ -185,10 +185,10 @@ Based on the NYC analysis:
 ├── powerbi/                   # Power BI project (.pbip) files
 ├── data/README.md             # How to download the data
 ├── images/                    # Dashboard screenshots
-│   ├── 00_data_model.png
-│   ├── 01_overview.png
-│   ├── 02_when_people_ride.png
-│   └── 03_where_people_ride.png
+│   ├── 00_data_model.jpg
+│   ├── 01_overview.jpg
+│   ├── 02_when_people_ride.jpg
+│   └── 03_where_people_ride.jpg
 └── README.md
 ```
 
