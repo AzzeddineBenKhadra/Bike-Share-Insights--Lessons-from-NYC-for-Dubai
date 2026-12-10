@@ -6,14 +6,6 @@ Citi Bike NYC demand analysis (October 2026). An interactive **Power BI** dashbo
 
 ---
 
-## Business Question
-
-> *Where and when is bike-share demand highest, how does rider behaviour differ, and which stations need operational attention (bikes piling up or running out)?*
-
-**Target stakeholder:** a bike-share operations manager (e.g., Citi Bike, Careem Bike / RTA) responsible for fleet rebalancing and network planning.
-
----
-
 ## Dataset
 
 | Item | Detail |
